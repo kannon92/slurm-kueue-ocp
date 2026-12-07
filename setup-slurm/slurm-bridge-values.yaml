@@ -1,9 +1,10 @@
-sharedConfig:
-  slurmJwtSecret:
-    name: slurm-bridge-token
-    key: auth-token
-
 admission:
   managedNamespaceSelector:
     matchLabels:
       managed-by-slurm: "true"
+scheduler:
+  featureGates:
+    GenericWorkload: false
+    CompositePodGroup: false
+    TopologyAwareWorkloadScheduling: false
+
